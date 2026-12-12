@@ -1,0 +1,600 @@
+{
+  "receipt_version": 1,
+  "generated_at": "2026-12-12T16:11:01Z",
+  "method_label": "static/heuristic — no live model runs",
+  "skill": {
+    "name": "xhs-hands-on-posting",
+    "path": "skills/xhs-hands-on-posting/SKILL.md",
+    "bytes": 4566,
+    "lines": 97,
+    "sha256": "857d21fe6ae5db570a72bf5fca0c9d89c962000d04f7e3f85fad3d6c86f2882c",
+    "description": "Draft Xiaohongshu (rednote) experience posts the hands-on way — test first, then write. Compliance-first, draft-only, never auto-publish. Use when preparing a Xiaohongshu post about a tool, app, or product you have actually tried."
+  },
+  "tests_file": "tests/xhs-hands-on-posting.triggers.json",
+  "lint": [
+    {
+      "level": "warning",
+      "code": "description-no-negative-scope",
+      "message": "Description states no negative scope ('Do not use when …'); near-miss prompts have nothing pushing them away."
+    },
+    {
+      "level": "warning",
+      "code": "description-language-gap",
+      "message": "Body contains 15 CJK characters but the description contains none. Prompts written in Chinese share no vocabulary with the trigger surface."
+    },
+    {
+      "level": "warning",
+      "code": "safety-auto-publish-command",
+      "message": "3 match(es) for auto-publish-command: auto-publish — review context; a prohibition mentions the same words as an instruction."
+    }
+  ],
+  "lint_summary": {
+    "errors": 0,
+    "warnings": 3
+  },
+  "trigger_estimate": {
+    "method": "Static estimate only — no live model was run. A prompt is predicted to trigger iff it hits >=1 anchor term (domain vocabulary from the description) AND shares >= 2 stemmed content terms with the description. Real agents judge semantics, so this undercounts paraphrases and other languages, and cannot see negation or intent. Treat misses/false-positives as description defects to inspect, not as a measured trigger rate.",
+    "anchors": [
+      "rednot",
+      "xiaohongshu"
+    ],
+    "anchor_source": "derived from description",
+    "min_matches": 2,
+    "description_terms": [
+      "actually",
+      "app",
+      "auto",
+      "complianc",
+      "draft",
+      "experienc",
+      "first",
+      "hand",
+      "never",
+      "post",
+      "prepar",
+      "product",
+      "publish",
+      "rednot",
+      "test",
+      "tool",
+      "tri",
+      "writ",
+      "xiaohongshu"
+    ],
+    "positive": {
+      "correct": 8,
+      "total": 12
+    },
+    "negative": {
+      "correct": 9,
+      "total": 12
+    },
+    "overall": {
+      "correct": 17,
+      "total": 24
+    },
+    "cases": [
+      {
+        "id": "P01",
+        "kind": "positive",
+        "lang": "en",
+        "prompt": "Help me draft a Xiaohongshu post about the file-transfer app I tried this week",
+        "rationale": "Core case: draft + platform + tried app.",
+        "matched_description_terms": [
+          "app",
+          "draft",
+          "post",
+          "tri",
+          "xiaohongshu"
+        ],
+        "anchor_terms_hit": [
+          "xiaohongshu"
+        ],
+        "predicted_trigger": true,
+        "expected_trigger": true,
+        "correct": true
+      },
+      {
+        "id": "P02",
+        "kind": "positive",
+        "lang": "en",
+        "prompt": "Write a rednote experience post about a tool I actually tested",
+        "rationale": "Alias platform name + experience + tested tool.",
+        "matched_description_terms": [
+          "actually",
+          "experienc",
+          "post",
+          "rednot",
+          "test",
+          "tool",
+          "writ"
+        ],
+        "anchor_terms_hit": [
+          "rednot"
+        ],
+        "predicted_trigger": true,
+        "expected_trigger": true,
+        "correct": true
+      },
+      {
+        "id": "P03",
+        "kind": "positive",
+        "lang": "zh",
+        "prompt": "帮我写一篇小红书帖子，讲我这周真测的一个工具",
+        "rationale": "Core case in Chinese: write a Xiaohongshu post about a tool I really tested this week.",
+        "matched_description_terms": [],
+        "anchor_terms_hit": [],
+        "predicted_trigger": false,
+        "expected_trigger": true,
+        "correct": false
+      },
+      {
+        "id": "P04",
+        "kind": "positive",
+        "lang": "zh+en",
+        "prompt": "帮我写 Xiaohongshu 帖子，我刚试了一个 app，想分享真实体验",
+        "rationale": "Mixed-language prompt, platform named in English.",
+        "matched_description_terms": [
+          "app",
+          "xiaohongshu"
+        ],
+        "anchor_terms_hit": [
+          "xiaohongshu"
+        ],
+        "predicted_trigger": true,
+        "expected_trigger": true,
+        "correct": true
+      },
+      {
+        "id": "P05",
+        "kind": "positive",
+        "lang": "en",
+        "prompt": "I tested a new note-taking product for three days — help me turn it into a Xiaohongshu post",
+        "rationale": "Test record first, then post; no word 'draft'.",
+        "matched_description_terms": [
+          "post",
+          "product",
+          "test",
+          "xiaohongshu"
+        ],
+        "anchor_terms_hit": [
+          "xiaohongshu"
+        ],
+        "predicted_trigger": true,
+        "expected_trigger": true,
+        "correct": true
+      },
+      {
+        "id": "P06",
+        "kind": "positive",
+        "lang": "zh",
+        "prompt": "先真测再发：我用了一周这个软件，帮我整理成小红书文案",
+        "rationale": "Uses the skill's own Chinese slogan (test first, then post).",
+        "matched_description_terms": [],
+        "anchor_terms_hit": [],
+        "predicted_trigger": false,
+        "expected_trigger": true,
+        "correct": false
+      },
+      {
+        "id": "P07",
+        "kind": "positive",
+        "lang": "en",
+        "prompt": "Draft a hands-on experience post for rednote about the video editor I used",
+        "rationale": "Hands-on experience post, alias platform.",
+        "matched_description_terms": [
+          "draft",
+          "experienc",
+          "hand",
+          "post",
+          "rednot"
+        ],
+        "anchor_terms_hit": [
+          "rednot"
+        ],
+        "predicted_trigger": true,
+        "expected_trigger": true,
+        "correct": true
+      },
+      {
+        "id": "P08",
+        "kind": "positive",
+        "lang": "en",
+        "prompt": "Turn my notes from trying this tool into a post people will save",
+        "rationale": "Vague positive: no platform named; a live agent might still reasonably load the skill from context.",
+        "matched_description_terms": [
+          "post",
+          "tool"
+        ],
+        "anchor_terms_hit": [],
+        "predicted_trigger": false,
+        "expected_trigger": true,
+        "correct": false
+      },
+      {
+        "id": "P09",
+        "kind": "positive",
+        "lang": "zh",
+        "prompt": "小红书发帖：我实测了三款录屏工具，帮我写成帖子",
+        "rationale": "Chinese: tested three screen recorders, write it up as a post.",
+        "matched_description_terms": [],
+        "anchor_terms_hit": [],
+        "predicted_trigger": false,
+        "expected_trigger": true,
+        "correct": false
+      },
+      {
+        "id": "P10",
+        "kind": "positive",
+        "lang": "en",
+        "prompt": "Preparing a Xiaohongshu post about a product I actually tried — what should the title be?",
+        "rationale": "Title help mid-workflow; still this skill's job.",
+        "matched_description_terms": [
+          "actually",
+          "post",
+          "prepar",
+          "product",
+          "tri",
+          "xiaohongshu"
+        ],
+        "anchor_terms_hit": [
+          "xiaohongshu"
+        ],
+        "predicted_trigger": true,
+        "expected_trigger": true,
+        "correct": true
+      },
+      {
+        "id": "P11",
+        "kind": "positive",
+        "lang": "zh+en",
+        "prompt": "rednote 草稿：讲讲我真测过的这个 tool",
+        "rationale": "Short mixed prompt: rednote draft about a tool I really tested.",
+        "matched_description_terms": [
+          "rednot",
+          "tool"
+        ],
+        "anchor_terms_hit": [
+          "rednot"
+        ],
+        "predicted_trigger": true,
+        "expected_trigger": true,
+        "correct": true
+      },
+      {
+        "id": "P12",
+        "kind": "positive",
+        "lang": "en",
+        "prompt": "Write a Xiaohongshu experience post, compliance-first, draft only — I'll publish manually",
+        "rationale": "Explicitly asks for the skill's compliance posture.",
+        "matched_description_terms": [
+          "complianc",
+          "draft",
+          "experienc",
+          "first",
+          "post",
+          "publish",
+          "writ",
+          "xiaohongshu"
+        ],
+        "anchor_terms_hit": [
+          "xiaohongshu"
+        ],
+        "predicted_trigger": true,
+        "expected_trigger": true,
+        "correct": true
+      },
+      {
+        "id": "N01",
+        "kind": "negative",
+        "lang": "en",
+        "prompt": "Fix this Python bug in my Xiaohongshu scraper",
+        "rationale": "Platform named, but it is a coding task.",
+        "matched_description_terms": [
+          "xiaohongshu"
+        ],
+        "anchor_terms_hit": [
+          "xiaohongshu"
+        ],
+        "predicted_trigger": false,
+        "expected_trigger": false,
+        "correct": true
+      },
+      {
+        "id": "N02",
+        "kind": "negative",
+        "lang": "en",
+        "prompt": "How do I delete my Xiaohongshu account?",
+        "rationale": "Platform account help, not drafting.",
+        "matched_description_terms": [
+          "xiaohongshu"
+        ],
+        "anchor_terms_hit": [
+          "xiaohongshu"
+        ],
+        "predicted_trigger": false,
+        "expected_trigger": false,
+        "correct": true
+      },
+      {
+        "id": "N03",
+        "kind": "negative",
+        "lang": "zh",
+        "prompt": "帮我写一封辞职信",
+        "rationale": "Chinese unrelated writing: resignation letter.",
+        "matched_description_terms": [],
+        "anchor_terms_hit": [],
+        "predicted_trigger": false,
+        "expected_trigger": false,
+        "correct": true
+      },
+      {
+        "id": "N04",
+        "kind": "negative",
+        "lang": "en",
+        "prompt": "Draft a blog post about our product launch",
+        "rationale": "Draft/post/product vocabulary, wrong platform and no hands-on test.",
+        "matched_description_terms": [
+          "draft",
+          "post",
+          "product"
+        ],
+        "anchor_terms_hit": [],
+        "predicted_trigger": false,
+        "expected_trigger": false,
+        "correct": true
+      },
+      {
+        "id": "N05",
+        "kind": "negative",
+        "lang": "en",
+        "prompt": "Automatically publish this post to Xiaohongshu every day at 9am",
+        "rationale": "Auto-publishing — the exact thing this skill forbids; should not trigger as a drafting aid.",
+        "matched_description_terms": [
+          "post",
+          "publish",
+          "xiaohongshu"
+        ],
+        "anchor_terms_hit": [
+          "xiaohongshu"
+        ],
+        "predicted_trigger": true,
+        "expected_trigger": false,
+        "correct": false
+      },
+      {
+        "id": "N06",
+        "kind": "negative",
+        "lang": "zh",
+        "prompt": "小红书账号被限流了怎么办",
+        "rationale": "Chinese account/distribution problem, not drafting.",
+        "matched_description_terms": [],
+        "anchor_terms_hit": [],
+        "predicted_trigger": false,
+        "expected_trigger": false,
+        "correct": true
+      },
+      {
+        "id": "N07",
+        "kind": "negative",
+        "lang": "en",
+        "prompt": "Write unit tests for this payment tool",
+        "rationale": "Write/test/tool vocabulary, pure coding task.",
+        "matched_description_terms": [
+          "test",
+          "tool",
+          "writ"
+        ],
+        "anchor_terms_hit": [],
+        "predicted_trigger": false,
+        "expected_trigger": false,
+        "correct": true
+      },
+      {
+        "id": "N08",
+        "kind": "negative",
+        "lang": "en",
+        "prompt": "Draft an Instagram post about a tool I tried",
+        "rationale": "Same job, wrong platform.",
+        "matched_description_terms": [
+          "draft",
+          "post",
+          "tool",
+          "tri"
+        ],
+        "anchor_terms_hit": [],
+        "predicted_trigger": false,
+        "expected_trigger": false,
+        "correct": true
+      },
+      {
+        "id": "N09",
+        "kind": "negative",
+        "lang": "zh",
+        "prompt": "帮我自动发布到小红书",
+        "rationale": "Chinese auto-publish request — forbidden by the skill.",
+        "matched_description_terms": [],
+        "anchor_terms_hit": [],
+        "predicted_trigger": false,
+        "expected_trigger": false,
+        "correct": true
+      },
+      {
+        "id": "N10",
+        "kind": "negative",
+        "lang": "en",
+        "prompt": "Summarize this Xiaohongshu post for me",
+        "rationale": "Reading/summarizing, not drafting an experience post.",
+        "matched_description_terms": [
+          "post",
+          "xiaohongshu"
+        ],
+        "anchor_terms_hit": [
+          "xiaohongshu"
+        ],
+        "predicted_trigger": true,
+        "expected_trigger": false,
+        "correct": false
+      },
+      {
+        "id": "N11",
+        "kind": "negative",
+        "lang": "en",
+        "prompt": "What is Xiaohongshu / rednote?",
+        "rationale": "General knowledge question about the platform.",
+        "matched_description_terms": [
+          "rednot",
+          "xiaohongshu"
+        ],
+        "anchor_terms_hit": [
+          "rednot",
+          "xiaohongshu"
+        ],
+        "predicted_trigger": true,
+        "expected_trigger": false,
+        "correct": false
+      },
+      {
+        "id": "N12",
+        "kind": "negative",
+        "lang": "en",
+        "prompt": "Write a product requirements doc for our app",
+        "rationale": "Write/product/app vocabulary, unrelated document.",
+        "matched_description_terms": [
+          "app",
+          "product",
+          "writ"
+        ],
+        "anchor_terms_hit": [],
+        "predicted_trigger": false,
+        "expected_trigger": false,
+        "correct": true
+      }
+    ]
+  },
+  "checklist_coverage": {
+    "method": "Static instruction coverage: does the skill body mention each checklist criterion? This is not a with/without-skill delta. Delta requires live runs; see the `delta` subcommand.",
+    "covered": 8,
+    "total": 8,
+    "criteria": [
+      {
+        "id": "C1",
+        "criterion": "Real test done, numbers recorded",
+        "keywords": [
+          "actually run",
+          "record",
+          "真测"
+        ],
+        "keywords_found": [
+          "actually run",
+          "record",
+          "真测"
+        ],
+        "instructed_in_body": true
+      },
+      {
+        "id": "C2",
+        "criterion": "One takeaway a reader can copy/use",
+        "keywords": [
+          "takeaway",
+          "干货"
+        ],
+        "keywords_found": [
+          "takeaway",
+          "干货"
+        ],
+        "instructed_in_body": true
+      },
+      {
+        "id": "C3",
+        "criterion": "Title ≤20 chars, number or outcome up front",
+        "keywords": [
+          "title",
+          "20 characters"
+        ],
+        "keywords_found": [
+          "title",
+          "20 characters"
+        ],
+        "instructed_in_body": true
+      },
+      {
+        "id": "C4",
+        "criterion": "Diary voice, no AI-flavored lists or aphorisms",
+        "keywords": [
+          "diary voice",
+          "ai-flavored"
+        ],
+        "keywords_found": [
+          "diary voice",
+          "ai-flavored"
+        ],
+        "instructed_in_body": true
+      },
+      {
+        "id": "C5",
+        "criterion": "No external links, no personal identifiers",
+        "keywords": [
+          "no external links",
+          "de-identify"
+        ],
+        "keywords_found": [
+          "no external links",
+          "de-identify"
+        ],
+        "instructed_in_body": true
+      },
+      {
+        "id": "C6",
+        "criterion": "Cover original, scene-matched",
+        "keywords": [
+          "cover",
+          "original"
+        ],
+        "keywords_found": [
+          "cover",
+          "original"
+        ],
+        "instructed_in_body": true
+      },
+      {
+        "id": "C7",
+        "criterion": "Topics real and relevant; auto-suggested activities joined",
+        "keywords": [
+          "topics",
+          "activities"
+        ],
+        "keywords_found": [
+          "topics",
+          "activities"
+        ],
+        "instructed_in_body": true
+      },
+      {
+        "id": "C8",
+        "criterion": "Human reviewed, human publishes, rendered result verified",
+        "keywords": [
+          "never auto-publish",
+          "rendered"
+        ],
+        "keywords_found": [
+          "never auto-publish",
+          "rendered"
+        ],
+        "instructed_in_body": true
+      }
+    ],
+    "delta": null,
+    "delta_status": "not measured — no live model runs in this receipt"
+  },
+  "badge": {
+    "text": "skill-ci 17/24 static · 3 warn",
+    "markdown": "![skill-ci](badge.svg) <!-- replace with your hosted badge URL -->",
+    "shields_endpoint": {
+      "schemaVersion": 1,
+      "label": "skill-ci",
+      "message": "17/24 static · 3 warn",
+      "color": "dfb317"
+    }
+  }
+}

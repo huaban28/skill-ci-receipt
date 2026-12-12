@@ -1,0 +1,52 @@
+# Composite action draft — lets other repos run the static checker
+# once this repo is published. Not yet listed on the GitHub Marketplace.
+name: Skill CI Receipt
+description: >-
+  Static receipt for an agent SKILL.md: frontmatter/spec lint, safety
+  lint, description trigger estimate from positive/negative test cases,
+  checklist coverage, provenance hash, badge. No live model runs.
+author: Petalworks
+branding:
+  icon: check-circle
+  color: green
+
+inputs:
+  skill-path:
+    description: Path to the SKILL.md to check
+    required: true
+  tests-path:
+    description: Path to the trigger test-case JSON
+    required: true
+  out-dir:
+    description: Directory for receipt.md/.json and badge.svg/.json
+    required: false
+    default: skill-receipt
+  min-trigger-accuracy:
+    description: >-
+      Optional CI gate (0..1) on the static trigger estimate.
+      Empty = report only.
+    required: false
+    default: ""
+
+outputs:
+  receipt-dir:
+    description: Directory containing the generated receipt
+    value: ${{ inputs.out-dir }}
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+    - shell: bash
+      run: |
+        args=(check
+          --skill "${{ inputs.skill-path }}"
+          --tests "${{ inputs.tests-path }}"
+          --out-dir "${{ inputs.out-dir }}")
+        if [ -n "${{ inputs.min-trigger-accuracy }}" ]; then
+          args+=(--min-trigger-accuracy "${{ inputs.min-trigger-accuracy }}")
+        fi
+        python3 "${{ github.action_path }}/skill_receipt.py" "${args[@]}"
+        cat "${{ inputs.out-dir }}/receipt.md" >> "$GITHUB_STEP_SUMMARY"
