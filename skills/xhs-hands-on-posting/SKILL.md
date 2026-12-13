@@ -1,6 +1,6 @@
 ---
 name: xhs-hands-on-posting
-description: Draft Xiaohongshu (rednote) experience posts the hands-on way — test first, then write. Compliance-first, draft-only, never auto-publish. Use when preparing a Xiaohongshu post about a tool, app, or product you have actually tried.
+description: Draft Xiaohongshu (rednote) experience posts the hands-on way — test first, then write. 写小红书帖子先真测再发：实测工具、软件或产品后，整理成真实体验文案草稿。Compliance-first, draft-only, never auto-publish; the human reviews and publishes manually. Use when preparing a Xiaohongshu post about a tool, app, or product you have actually tried or tested. Not for 自动发布， 账号问题， platform help, summarizing or reading posts, or drafting for other platforms — 只写草稿，不自动发布，不处理账号问题。
 ---
 
 # Xiaohongshu Hands-On Posting / 小红书先真测再发

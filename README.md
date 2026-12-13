@@ -2,7 +2,7 @@
 
 **Anyone can publish a skill. Prove yours works.**
 
-![skill-ci](receipts/xhs-hands-on-posting/badge.svg)
+![skill-ci](receipts/xhs-hands-on-posting-v2/badge.svg)
 
 Skill registries are flooding with untested `SKILL.md` files. Installers
 can't tell which ones trigger on the right prompts, stay quiet on the
@@ -12,7 +12,7 @@ Skill CI Receipt runs checks on your skill in CI and emits a receipt
 (Markdown + JSON) and a README badge:
 
 ```
-skill-ci 17/24 static · 3 warn
+skill-ci 18/24 static · 1 warn
 ```
 
 That badge above is real: it's the receipt for our own
@@ -61,39 +61,44 @@ the product.
 ## Our own receipt: xhs-hands-on-posting
 
 First receipt, run on our own free skill before asking anyone else to
-display a badge. Full report:
-[`receipts/xhs-hands-on-posting/receipt.md`](receipts/xhs-hands-on-posting/receipt.md)
-(+ [`receipt.json`](receipts/xhs-hands-on-posting/receipt.json),
-[`badge.svg`](receipts/xhs-hands-on-posting/badge.svg)).
-Test cases (12 positive + 12 negative, EN/中文 mix):
+display a badge — then fixed and re-receipted. Both receipts are kept:
+v1 ([`receipts/xhs-hands-on-posting/receipt.md`](receipts/xhs-hands-on-posting/receipt.md))
+is the original English-only description; v2
+([`receipts/xhs-hands-on-posting-v2/receipt.md`](receipts/xhs-hands-on-posting-v2/receipt.md),
++ [`receipt.json`](receipts/xhs-hands-on-posting-v2/receipt.json),
+[`badge.svg`](receipts/xhs-hands-on-posting-v2/badge.svg)) is the current
+bilingual description. Test cases (12 positive + 12 negative, EN/中文 mix,
+unchanged between runs):
 [`tests/xhs-hands-on-posting.triggers.json`](tests/xhs-hands-on-posting.triggers.json).
 The checked skill is snapshotted at
 [`skills/xhs-hands-on-posting/SKILL.md`](skills/xhs-hands-on-posting/SKILL.md)
-so the receipt hash can be verified against the exact file in this repo.
+so the v2 receipt hash can be verified against the exact file in this
+repo; the v1 hash (`sha256:857d21fe…`) matches the previous description,
+whose full text is preserved in the v1 `receipt.json`.
 
-| Check | Result |
-|---|---|
-| Trigger estimate, positive | **8/12** predicted to trigger |
-| Trigger estimate, negative | **9/12** predicted to stay quiet |
-| Trigger estimate, overall | **17/24** |
-| Lint | 0 errors, **3 warnings** |
-| Checklist coverage (instructed in body) | 8/8 |
-| With/without delta | **Not measured** — no live runs yet |
-| Provenance | `sha256:857d21fe…` (full hash in receipt) |
+| Check (static estimate only) | v1: English-only description | v2: bilingual + negative scope |
+|---|---|---|
+| Trigger estimate, positive | 8/12 predicted to trigger | **11/12** predicted to trigger |
+| Trigger estimate, negative | 9/12 predicted to stay quiet | **7/12** predicted to stay quiet |
+| Trigger estimate, overall | 17/24 | **18/24** |
+| Lint | 0 errors, 3 warnings | 0 errors, **1 warning** |
+| Checklist coverage (instructed in body) | 8/8 | 8/8 |
+| With/without delta | **Not measured** | **Not measured** — still no live runs |
+| Provenance | `sha256:857d21fe…` | `sha256:d70f4bf0…` (full hash in receipt) |
 
-What the receipt caught in our own skill:
+What the v1 receipt caught in our own skill:
 
-1. **All three pure-Chinese positive prompts miss** (P03, P06, P09).
-   The skill body is bilingual, but its description is English-only, so
-   a Chinese prompt shares zero vocabulary with the trigger surface.
-   The language-coverage lint flags the same defect. For a skill whose
+1. **All three pure-Chinese positive prompts missed** (P03, P06, P09).
+   The skill body is bilingual, but its description was English-only, so
+   a Chinese prompt shared zero vocabulary with the trigger surface.
+   The language-coverage lint flagged the same defect. For a skill whose
    users prompt in Chinese, that's the headline bug — and no README
    claim would have shown it.
 2. **No negative scope in the description.** Near-misses that share the
-   platform vocabulary false-trigger in the estimate: auto-publish
+   platform vocabulary false-triggered in the estimate: auto-publish
    requests (N05), "summarize this Xiaohongshu post" (N10), "what is
    Xiaohongshu / rednote?" (N11).
-3. **Safety lint warning, correctly contextual:** "auto-publish" appears
+3. **Safety lint warning, correctly contextual:** "auto-publish" appeared
    3 times — all in prohibitions ("never auto-publish"). The warning
    stays in the receipt; a human verifies context. That's the intended
    behaviour, not a clean bill we granted ourselves.
@@ -101,21 +106,35 @@ What the receipt caught in our own skill:
    A live agent with conversation context might load the skill anyway —
    a case where the static estimate is expected to undercount.
 
-### Trying the obvious fix (temp copy, not shipped)
+### The fix, and what re-running actually showed
 
-Appending Chinese trigger terms and a negative-scope sentence to the
-description, on a throwaway copy, and re-running:
+The description is now bilingual (EN + 中文： 写小红书帖子先真测再发， 实测…
+整理成真实体验文案草稿） with explicit negative scope in both languages
+(draft-only, never auto-publish / 只写草稿，不自动发布，不处理账号问题；
+not for 自动发布， 账号问题， platform help, summarizing/reading, or other
+platforms). Re-running the same 24 cases:
 
-- Positives 8/12 → **11/12** (Chinese prompts now match)
-- Negatives 9/12 → **6/12** (Chinese account-help and auto-publish
-  prompts now share the new vocabulary; English negative scope adds
-  "publishing/summarizing" terms that near-misses match)
-- Overall unchanged at **17/24**; lint warnings 3 → 1
+- Positives 8/12 → **11/12**: all three pure-Chinese positives (P03,
+  P06, P09) now match. P08 (no platform named) still misses, as expected
+  from a keyword estimate.
+- Negatives 9/12 → **7/12**: the Chinese account-help (N06) and
+  auto-publish (N09) near-misses now false-trigger *in the static
+  estimate*, because the description now contains 小红书 / 账号 / 自动发布 —
+  in exclusions ("不自动发布，不处理账号问题") that keyword matching
+  cannot read as negation. N05, N10, N11 false-triggered before and
+  still do; the negative scope does not move a keyword score.
+- Overall 17/24 → **18/24**; lint warnings 3 → 1 (language-gap and
+  negative-scope warnings closed; the safety warning remains, now
+  5 matches, all in prohibitions).
 
-Static keywords can't tell whether that edit helps a real agent —
-semantically it almost certainly does, which is precisely what live
-trigger runs are for. We have not shipped the edit on the strength of
-the static score alone.
+Read that honestly: the static score moved by one case out of 24, and
+the estimator is blind to exactly the thing the edit added (negation /
+intent). What v2 proves is narrower — Chinese prompts now share
+vocabulary with the trigger surface, and two lint defects are closed.
+Whether the edit helps a real agent, and by how much, is **not
+measured**: no live trigger runs and no with/without delta exist yet,
+so there is no percentage improvement to quote. That measurement is
+precisely what the planned live layer is for.
 
 ## Quick start (free, static)
 
