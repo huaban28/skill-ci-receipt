@@ -226,3 +226,8 @@ you can verify the format before paying anything.
 ## License
 
 MIT — see [LICENSE](LICENSE).
+
+
+## Waitlist
+
+Want launch/update news? [Join the waitlist](https://petalworks.pages.dev/waitlist/?product=skill-ci&source=github-skill-ci) — one welcome email, then only real news. No spam, unsubscribe anytime.
