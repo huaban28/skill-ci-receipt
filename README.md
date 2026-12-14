@@ -24,7 +24,7 @@ the product.
 > runs today (Python 3, stdlib only, no network, no model calls).
 > Live model-backed trigger runs, with/without delta measurement, private
 > receipts, history, and regression alerts are the planned paid layer —
-> founding-pack hypothesis **$49 one-time**, not yet for sale. Nothing
+> Pro hypothesis **$9/mo or $99/yr** (live runs carry ongoing API cost, so subscription not one-time), not yet for sale. Nothing
 > here is a launched product or a checkout link.
 
 ## What a receipt checks
@@ -202,7 +202,7 @@ so other repos can call it once this repo is published:
 - **Free:** this static checker + GitHub Action + badge — spec/lint,
   language coverage, safety lint, static trigger estimate, checklist
   coverage, provenance hash.
-- **Founding pack, $49 one-time (hypothesis — not for sale yet):**
+- **Pro, $9/mo or $99/yr (hypothesis — not for sale yet):**
   live model-backed trigger runs, with/without delta runs, private-repo
   receipts, run history, regression alerts when a model update changes
   trigger behaviour, team gate (PR fails if the receipt is stale).
